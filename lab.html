@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 HOUR LAB — Live Custom Graphics & Career Kits</title>
+  <style>
+    :root {
+      --bg: #fff5fa;
+      --pink: #ff2e93;
+      --pink-soft: #ffd6ea;
+      --blue: #1a4bff;
+      --yellow: #ffe600;
+      --ink: #16161d;
+      --paper: #fffdf7;
+      --border: 3px solid #16161d;
+      --shadow: 6px 6px 0px #16161d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Courier New", Courier, monospace;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+
+    .banner {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      background: var(--pink);
+      color: #fff;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .banner h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .badge {
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* DEVELOPING SLIP */
+    .slip {
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position: relative;
+    }
+    .slip-header {
+      border-bottom: 3px dashed var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slip-title {
+      background: var(--blue);
+      color: #fff;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* TIER CARDS */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tier-btn {
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s;
+    }
+    .tier-btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+    .tier-btn.active {
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 700;
+    }
+    .tier-price {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      padding: 2px 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .tier-name { display: block; font-size: 0.9rem; font-weight: 700; }
+    .tier-desc { display: block; font-size: 0.75rem; margin-top: 3px; opacity: 0.85; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .hidden { display: none; }
+
+    .privacy-note {
+      background: var(--pink-soft);
+      border: 2px solid var(--ink);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .punch-btn {
+      width: 100%;
+      background: var(--pink);
+      color: #fff;
+      border: var(--border);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 14px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .punch-btn:hover { background: #e01e7f; }
+    .punch-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+    /* THERMAL RECEIPT + LIVE QUEUE */
+    .receipt-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .receipt, .queue-box {
+      background: #fff;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+    .receipt-total {
+      border-top: 2px dashed var(--ink);
+      border-bottom: 2px dashed var(--ink);
+      padding: 10px 0;
+      margin: 12px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .pay-links {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pay-link {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* LIVE QUEUE BOARD */
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .ticket-card {
+      border: 2px solid var(--ink);
+      background: var(--bg);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .ticket-card.active-lab {
+      background: var(--yellow);
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .ticket-meta {
+      font-size: 0.8rem;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+    .admin-bar {
+      background: var(--blue);
+      color: #fff;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .mini-btn {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <div>
+      <h1>24 HOUR LAB // BARBIE SCIENTIST CUSTOMS</h1>
+      <small>Live on Twitch &bull; Parametric &amp; Vector Design Studio by Skate Byrne</small>
+    </div>
+    <span class="badge">QUEUE STATUS: OPEN LIVE</span>
+  </div>
+
+  <div class="wrap">
+    <!-- LEFT: DEVELOPING SLIP -->
+    <section class="slip">
+      <div class="slip-header">
+        <span class="slip-title">DESIGN DEVELOPING SLIP</span>
+        <strong id="slip-id">No. 48921-A</strong>
+      </div>
+
+      <label style="display:block;font-weight:700;font-size:0.85rem;margin-bottom:8px;">1. SELECT LAB PACKAGE *</label>
+      <div class="tier-grid" id="tier-grid">
+        <button type="button" class="tier-btn active" data-tier="Job Application Glow-Up Kit" data-price="100" data-type="job">
+          <span class="tier-price">$100</span>
+          <span class="tier-name">Job App Glow-Up Kit</span>
+          <span class="tier-desc">ATS Resume + Cover Letter + Banner + Headshot Polish</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="Custom Logo / Emblem" data-price="35" data-type="merch">
+          <span class="tier-price">$35</span>
+          <span class="tier-name">Custom Vector Logo</span>
+          <span class="tier-desc">Live 30-min build &bull; SVG + Transparent PNG</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="Custom Phone Case Graphic" data-price="30" data-type="case">
+          <span class="tier-price">$30</span>
+          <span class="tier-name">Phone Case Art</span>
+          <span class="tier-desc">Print-ready file sized to your exact phone</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="Custom T-Shirt Graphic" data-price="45" data-type="merch">
+          <span class="tier-price">$45</span>
+          <span class="tier-name">T-Shirt Graphic</span>
+          <span class="tier-desc">300 DPI print-ready front/back vector art</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="Custom Hoodie Graphic" data-price="55" data-type="merch">
+          <span class="tier-price">$55</span>
+          <span class="tier-name">Hoodie Graphic</span>
+          <span class="tier-desc">Full chest + sleeve/back print-ready pack</span>
+        </button>
+        <button type="button" class="tier-btn" data-tier="Full Fit Merch Bundle" data-price="120" data-type="case">
+          <span class="tier-price">$120</span>
+          <span class="tier-name">Full Fit Bundle</span>
+          <span class="tier-desc">Logo + Phone Case + Tee + Hoodie system</span>
+        </button>
+      </div>
+
+      <form id="lab-form">
+        <div class="field">
+          <label>2. Twitch / Social Handle (Shown in Public Queue) *</label>
+          <input type="text" id="handle" placeholder="@yourhandle" required />
+        </div>
+
+        <div class="field">
+          <label>3. Delivery Email (Private — Never Shown on Stream) *</label>
+          <input type="email" id="email" placeholder="you@email.com" required />
+        </div>
+
+        <div class="field" id="brand-field">
+          <label>4. Brand / Project Name (or Target Job Title) *</label>
+          <input type="text" id="brand" placeholder="e.g., Luna Donut OR Senior Product Designer" required />
+        </div>
+
+        <!-- CONDITIONAL: PHONE CASE -->
+        <div class="field hidden" id="phone-field">
+          <label>Phone Model *</label>
+          <input type="text" id="phoneModel" placeholder="e.g., iPhone 16 Pro / Galaxy S25 Ultra" />
+        </div>
+
+        <!-- CONDITIONAL: JOB KIT -->
+        <div id="job-fields">
+          <div class="privacy-note">
+            <strong>STREAM PRIVACY SHIELD:</strong> Personal phone numbers &amp; home addresses are automatically masked with dummy text while designing live on Twitch.
+          </div>
+          <div class="field">
+            <label>Headshot Photo Link (Google Drive / Imgur / iCloud) *</label>
+            <input type="url" id="headshotUrl" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Paste Current Resume Text or Google Doc Link *</label>
+            <textarea id="resumeText" placeholder="Paste your resume bullets or a view-enabled Google Doc link..."></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>5. Pinterest Board / Aesthetic Vibe &amp; Colors</label>
+          <input type="text" id="vibe" placeholder="e.g., Y2K chrome, clean editorial navy/cream, Pinterest link..." />
+        </div>
+
+        <div class="field">
+          <label>6. Special Lab Notes</label>
+          <textarea id="notes" placeholder="Any must-have details, text, or references..."></textarea>
+        </div>
+
+        <button type="submit" class="punch-btn">PUNCH TO DEVELOP &amp; CLAIM QUEUE SLOT</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: REGISTER RECEIPT + QUEUE -->
+    <aside class="receipt-col">
+      <div class="receipt">
+        <strong>REGISTER NO. 1 — KIOSK RECEIPT</strong>
+        <div style="border-bottom:2px dashed #16161d;margin:8px 0;"></div>
+        <div class="receipt-line">
+          <span id="r-item">1x Job Application Glow-Up Kit</span>
+          <span id="r-price">$100.00</span>
+        </div>
+        <div class="receipt-line">
+          <span>Handle:</span>
+          <strong id="r-handle">@guest</strong>
+        </div>
+        <div class="receipt-line">
+          <span>Turnaround:</span>
+          <span>Live on Stream / &lt;24h</span>
+        </div>
+        <div class="receipt-total">
+          <span>TOTAL DUE</span>
+          <span id="r-total">$100.00</span>
+        </div>
+
+        <div id="checkout-box" class="hidden">
+          <p style="font-size:0.82rem;margin:0 0 8px;">
+            <strong>Ticket Logged!</strong> Complete payment via Ko-fi with your handle in the note to lock your spot at the top of the live lab bench:
+          </p>
+          <div class="pay-links">
+            <a id="kofi-pay-link" class="pay-link" href="https://ko-fi.com/byskate" target="_blank" rel="noopener">
+              PAY ON KO-FI TO ACTIVATE TICKET &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="queue-box">
+        <div class="queue-header">
+          <strong>LIVE LAB QUEUE</strong>
+          <span id="queue-count">0 IN TRAY</span>
+        </div>
+
+        <div id="admin-controls" class="admin-bar hidden">
+          <span>LAB BENCH ADMIN</span>
+          <button type="button" class="mini-btn" id="toggle-redact">Redact Emails: ON</button>
+        </div>
+
+        <div id="queue-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const KOFI_BASE = "https://ko-fi.com/byskate";
+    const STORAGE_KEY = "24hourlab_queue_v1";
+    const isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
+
+    let selectedTier = {
+      name: "Job Application Glow-Up Kit",
+      price: 100,
+      type: "job"
+    };
+    let redactEmails = true;
+
+    const tierButtons = document.querySelectorAll(".tier-btn");
+    const jobFields = document.getElementById("job-fields");
+    const phoneField = document.getElementById("phone-field");
+    const rItem = document.getElementById("r-item");
+    const rPrice = document.getElementById("r-price");
+    const rTotal = document.getElementById("r-total");
+    const rHandle = document.getElementById("r-handle");
+    const handleInput = document.getElementById("handle");
+
+    if (isAdmin) {
+      document.getElementById("admin-controls").classList.remove("hidden");
+    }
+
+    document.getElementById("toggle-redact")?.addEventListener("click", (e) => {
+      redactEmails = !redactEmails;
+      e.target.textContent = `Redact Emails: ${redactEmails ? "ON" : "OFF"}`;
+      renderQueue();
+    });
+
+    tierButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tierButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTier = {
+          name: btn.dataset.tier,
+          price: Number(btn.dataset.price),
+          type: btn.dataset.type
+        };
+
+        jobFields.classList.toggle("hidden", selectedTier.type !== "job");
+        phoneField.classList.toggle("hidden", selectedTier.type !== "case");
+
+        rItem.textContent = `1x ${selectedTier.name}`;
+        rPrice.textContent = `$${selectedTier.price}.00`;
+        rTotal.textContent = `$${selectedTier.price}.00`;
+      });
+    });
+
+    handleInput.addEventListener("input", () => {
+      rHandle.textContent = handleInput.value.trim() || "@guest";
+    });
+
+    function loadQueue() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveQueue(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function maskEmail(email) {
+      if (!email || !email.includes("@")) return "***@***";
+      const [user, domain] = email.split("@");
+      return `${user.slice(0, 2)}***@${domain}`;
+    }
+
+    function renderQueue() {
+      const queue = loadQueue();
+      const list = document.getElementById("queue-list");
+      document.getElementById("queue-count").textContent = `${queue.length} IN TRAY`;
+
+      if (!queue.length) {
+        list.innerHTML = `<p style="font-size:0.84rem;opacity:0.75;">Developer trays empty — submit a slip to claim the #1 live spot!</p>`;
+        return;
+      }
+
+      list.innerHTML = queue.map((t, idx) => `
+        <div class="ticket-card ${t.status === "IN LAB" ? "active-lab" : ""}">
+          <div class="ticket-top">
+            <span>#${idx + 1} ${t.handle} — ${t.tier}</span>
+            <span>$${t.price} [${t.status}]</span>
+          </div>
+          <div class="ticket-meta">
+            <strong>Brief:</strong> ${t.brand}${t.phoneModel ? ` (${t.phoneModel})` : ""}<br/>
+            <strong>Vibe:</strong> ${t.vibe || "Designer's choice"}
+            ${isAdmin ? `<br/><strong>Delivery:</strong> ${redactEmails ? maskEmail(t.email) : t.email}` : ""}
+            ${isAdmin && t.headshotUrl ? `<br/><strong>Photo:</strong> <a href="${t.headshotUrl}" target="_blank">Open Headshot</a>` : ""}
+            ${isAdmin && t.resumeText ? `<br/><strong>Resume/Notes:</strong> ${t.resumeText.slice(0, 140)}...` : ""}
+          </div>
+          ${isAdmin ? `
+            <div>
+              <button class="mini-btn" onclick="setStatus('${t.id}', 'IN LAB')">Pull Into Lab</button>
+              <button class="mini-btn" onclick="removeTicket('${t.id}')">Mark Developed</button>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    window.setStatus = (id, status) => {
+      const queue = loadQueue().map((t) => t.id === id ? { ...t, status } : t);
+      saveQueue(queue);
+      renderQueue();
+    };
+
+    window.removeTicket = (id) => {
+      const queue = loadQueue().filter((t) => t.id !== id);
+      saveQueue(queue);
+      renderQueue();
+    };
+
+    document.getElementById("lab-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ticketId = "TXN-" + Math.floor(10000 + Math.random() * 90000);
+      const ticket = {
+        id: ticketId,
+        tier: selectedTier.name,
+        price: selectedTier.price,
+        handle: document.getElementById("handle").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        brand: document.getElementById("brand").value.trim(),
+        phoneModel: document.getElementById("phoneModel").value.trim(),
+        headshotUrl: document.getElementById("headshotUrl").value.trim(),
+        resumeText: document.getElementById("resumeText").value.trim(),
+        vibe: document.getElementById("vibe").value.trim(),
+        notes: document.getElementById("notes").value.trim(),
+        status: "QUEUED"
+      };
+
+      const queue = loadQueue();
+      queue.push(ticket);
+      saveQueue(queue);
+      renderQueue();
+
+      document.getElementById("slip-id").textContent = ticketId;
+      const payLink = document.getElementById("kofi-pay-link");
+      payLink.href = `${KOFI_BASE}`;
+      payLink.textContent = `PAY $${selectedTier.price} ON KO-FI (${ticketId}) →`;
+      document.getElementById("checkout-box").classList.remove("hidden");
+    });
+
+    renderQueue();
+  </script>
+</body>
+</html>
